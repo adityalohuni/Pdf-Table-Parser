@@ -1,0 +1,24 @@
+[tool.poetry]
+name = "pdf-table-parser"
+version = "1.0.0"
+description = "Tool to extract tables from PDF, filter, merge/split and export to CSV/JSON."
+authors = ["Aditya Lohuni <adityalohuni@gmail.com>"]
+license = "MIT"
+packages = [{include = "pdf_table_parser"}]  # Ensure the package is included
+
+
+[tool.poetry.dependencies]
+python = ">=3.10.16,<3.14"
+pdfplumber = "^0.11.0"
+pandas = "^2.2.3"
+camelot-py = {extras = ["cv"], version = "^1.0.0"}
+openpyxl = "^3.1.5"
+argparse = "^1.4.0"
+pyside6 = "^6.9.0"
+
+[tool.poetry.scripts]
+pdf-table-parser = "pdf_table_parser:main"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
